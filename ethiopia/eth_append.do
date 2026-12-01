@@ -85,7 +85,26 @@
 					crop_shock pests_shock rain_shock flood_shock livestock ///
 			 (mean) hh_asset_index hh_electricity_access /// 
 					dist_popcenter hh_shock totcons_USD /// 
-					soil_fertility_index hh_size maize_ea_p, ///
+					soil_fertility_index hh_size v01_chirp v01_chirp_t1 ///
+					v02_chirp v03_chirp v04_chirp v05_chirp v05_chirp_t1 ///
+					v06_chirp v07_chirp v07_chirp_t1 v07_chirp_t2 v07_chirp_t3 ///
+					v08_chirp v09_chirp v09_chirp_t1 v09_chirp_t2 v09_chirp_t3 ///
+					v10_chirp v11_chirp v11_chirp_t1 v11_chirp_t2 v11_chirp_t3 ///
+					v12_chirp v13_chirp v13_chirp_t1 v13_chirp_t2 v13_chirp_t3 ///
+					v14_chirp v14_chirp_t1 v14_chirp_t2 v14_chirp_t3 v01_cpcrf ///
+					v01_cpcrf_t1 v02_cpcrf v03_cpcrf v04_cpcrf v05_cpcrf ///
+					v05_cpcrf_t1 v06_cpcrf v07_cpcrf v07_cpcrf_t1 v07_cpcrf_t2 ///
+					v07_cpcrf_t3 v08_cpcrf v09_cpcrf v09_cpcrf_t1 v09_cpcrf_t2 ///
+					v09_cpcrf_t3 v10_cpcrf v11_cpcrf v11_cpcrf_t1 v11_cpcrf_t2 ///
+					v11_cpcrf_t3 v12_cpcrf v13_cpcrf v13_cpcrf_t1 v13_cpcrf_t2 ///
+					v13_cpcrf_t3 v14_cpcrf v14_cpcrf_t1 v14_cpcrf_t2 v14_cpcrf_t3 ///
+					v01_erarf v01_erarf_t1 v02_erarf v03_erarf v04_erarf v05_erarf ///
+					v05_erarf_t1 v06_erarf v07_erarf v07_erarf_t1 v07_erarf_t2 ///
+					v07_erarf_t3 v08_erarf v09_erarf v09_erarf_t1 v09_erarf_t2 ///
+					v09_erarf_t3 v10_erarf v11_erarf v11_erarf_t1 v11_erarf_t2 ///
+					v11_erarf_t3 v12_erarf v13_erarf v13_erarf_t1 v13_erarf_t2 ///
+					v13_erarf_t3 v14_erarf v14_erarf_t1 v14_erarf_t2 ///
+					v14_erarf_t3 maize_ea_p, ///
 			  by(year hh_id_obs wave country pw ea_id_merge ///
 					ea_id_obs strataid urban admin_1 admin_2 ///
 					hh_id_merge admin_3 dist_weekly)
@@ -95,26 +114,9 @@
 * generate improved seed share
 	replace			isp = isp/plot_area_GPS
 
-* merge in weather data
-	merge 1:1 		hh_id_obs wave using "$wth/weather"
-/* 
-    Result                      Number of obs
-    -----------------------------------------
-    Not matched                       110,239
-        from master                         6  (_merge==1)
-        from using                    110,233  (_merge==2)
-
-    Matched                            10,860  (_merge==3)
-    -----------------------------------------
-
-*/ 
-	keep if 	_merge == 3
-	drop 		_merge
-	
 * drop missing plot area and households that only appear once
 	drop if 	plot_area_GPS == 0
 	* 179 deleted
-	
 	duplicates 	tag hh_id_obs, generate(dup)
 	drop if		dup == 0
 	drop		dup
