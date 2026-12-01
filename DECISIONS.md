@@ -29,7 +29,7 @@ This log distinguishes decisions explicitly made by the research team, verified 
 
 **Proposed, awaiting approval**
 
-- Fully synthetic and semi-synthetic Monte Carlo exercises, with oracle recovery before measurement perturbation; a fixed-preference case and a genuine preference-change case. The utility specification, stochastic technology, choice problem, instrument construction, sample calibration and measurement process are still open.
+- The original proposal to compare fully synthetic and semi-synthetic Monte Carlo designs and alternative utility objectives was superseded by the later approved synthetic, exact moment-objective scope below.
 - Daily matched rainfall differences to characterize product disagreement and inform calibration. No product is designated as true rainfall.
 - The diagnostic no-IV, moment-by-moment, shock-contrast and crossed IV/production comparisons in RESEARCH_PLAN.md. Exact specification and inference details require agreement before coding.
 
@@ -63,13 +63,29 @@ The existing projectdo.do contains commented-out execution blocks and does not y
 - Task 1 is the exclusive first priority: restore pushbutton replication of the current draft from projectdo.do, leaving confidential weather-cleaning calls disabled. Debug and repair existing files only; no new repository files and no substantive estimator changes at this stage. Work directly on local main. The research team must review replication evidence and authorize publication under the existing branch protection before subsequent tasks begin.
 - Once Task 1 is complete and accepted, Tasks 2-4 run concurrently in separate Codex conversations and branches from the same accepted main commit: Monte Carlo simulations, daily rainfall-disagreement KDE figures, and correction of the estimation methodology. The previous agenda items not included in these four tasks are deferred, not abandoned.
 - The requested main/mc_sim, main/sum_diff and main/analysis refs cannot coexist with main in Git. Use mc_sim, sum_diff and analysis instead. Isolate local worktrees and external outputs/logs; do not overwrite baseline artifacts or run concurrent jobs that rewrite the same data.
-- Develop and approve detailed Monte Carlo and daily rainfall-disagreement designs before their implementations. Task 4 has a candidate implementation specification in RESEARCH_PLAN.md based on the supplied methodological assessment. The eventual estimator, moment-specific identification and inference remain subject to review.
+- Develop the Monte Carlo and daily rainfall-disagreement designs before implementation; their subsequently approved scope and proposed operational details are recorded below. Task 4 has a candidate implementation specification in RESEARCH_PLAN.md based on the supplied methodological assessment. The eventual estimator, moment-specific identification and inference remain subject to review.
 
 **Verified pre-baseline code observation**
 
 The all_models_eth.do, all_models_mwi.do and all_models_nga.do variants in replication/ already construct squared/cubed conditional-mean residuals. The all_models_*_v09.do variants use powers of the standardized outcome; other variants also exist. Which code generated the manuscript is unresolved until Task 1. Do not describe the entire current pipeline as using outcome powers, or infer that the published Mulungu paper contains a coding error from its supplied do-file alone.
 
 **Status:** No Stata code has been run or modified in establishing this sequence. The baseline has not been replicated, the task branches have not been created, and no new estimator or instrument has been validated.
+
+## 2026-12-01: Monte Carlo and rainfall disagreement scope
+
+**Approved by the research team**
+
+- Monte Carlo: choose the fully synthetic stylized DGP and exact mean-variance-third-central-moment objective. Do not implement an empirically calibrated/semi-synthetic DGP or expected-utility optimization in this task. The synthetic experiment does not depend on Task 3.
+- Rainfall: use all available daily historical observations for wave 1 in each country; no restriction to growing seasons or estimation sample. Wave 1 only avoids repeating households across waves. Use the daily historical Stata files in the survey-named subdirectory of the wave 1 daily directory, not raw CSVs or older wxsum-refined products.
+- Start with one triangular KDE figure per country, containing the 15 signed pairwise differences for the six products, with a zero reference line and explicit exact-agreement share.
+
+**Proposed implementation details (not individually approved numerical choices)**
+
+RESEARCH_PLAN.md specifies a candidate quadratic moment DGP with analytically solved input choices, a two-point innovation matching the central moments exactly, oracle recovery net of input costs, synthetic rainfall perturbations and matched estimator comparisons. Numerical settings, cost-shifter scenarios, simulation sizes and precision checks are proposed for review; they are not verified results. The initial target is recovery of known moment-preference coefficients, not recovery of derivatives of an independently specified expected-utility function. A genuine preference-change scenario is deferred until the fixed-preference benchmark is validated.
+
+For rainfall, operational defaults are pairwise-complete household-day comparisons over all available dates, equal household-day weights, six-product common-support checks, fixed signed-difference direction and consistent plot scales/bandwidth conventions. Verify the actual local daily file layout, available countries/products, identifiers and coverage before implementation. The research team reports local data access; ChatGPT has not inspected local files. Use the relative $data/weather_data root in the repository, not personal absolute paths.
+
+**Status:** Scope decisions recorded; no simulation, local data inspection, estimation or figure generation performed. No change to Task 1 precedence or the three-way parallel branch workflow.
 
 ## Entry convention
 
