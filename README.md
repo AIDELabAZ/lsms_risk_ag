@@ -1,88 +1,86 @@
-# Weather and Agriculture: Cleaning code for LSMS-ISA and remotely sensed weather data integration project
+# Risk and Rainfall: Specification Sensitivity in Estimating Smallholder Risk Preferences
 
-This repository acts as the mother ship for a number of other repositories that hold replication code for papers sprining from the main project. The main project site is on [OSF][1] and has the goal of exploring a variety of issues that arise when remotely sensed weather data is integrated with socioeconomic survey data. The dependency or subsidiary repos from this repo include replication packages for:
+Reece Branham, Anna Josephson, and Jeffrey D. Michler
 
-- Michler, J.D., Josephson, A., Kilic, T., and Murray, S. (2021). "[Estimating the Impact of Weather on Agriculture][4]." World Bank Policy Research Working Paper, No. 9867.
-- Michler, J.D., Josephson, A., Kilic, T., and Murray, S. (2022). "[Privacy Protection, Measurement Error, and the Integration of Remote Sensing and Socioeconomic Survey Data][5]." *Journal of Development Economics 158*: 102927.
-- Josephson, A., Michler, J.D., Kilic, T., and Murray, S. (2024). "[The Mismeasure of Weather: Using Remotely Sensed Weather in Economic Contexts][6]."
-- Agme, C., Josephson, A., Michler, J.D., Kilic, T., and Murray, S. (2024). "[Variable Selection in Economic Applications of Remotely Sensed Weather Data: Evidence from the LSMS-ISA][7]."
+This repository contains data preparation and empirical analysis code for a study of how the measurement of rainfall affects estimates of smallholder risk preferences. The analysis combines LSMS-ISA household and agricultural survey data with six rainfall products and uses a moment-based approach to recover risk-aversion and downside-risk parameters. The current manuscript focuses on Ethiopia, Malawi, and Nigeria; the repository also contains legacy cleaning code for Niger, Tanzania, and Uganda.
 
-<span style="color:blue">Because the weather data contains confidential information, it is not publically available. This means the weather code will not function, as that data is held by the World Bank. Contact Drs. Jeffrey D. Michler or Anna Josephson and they can share an intermediate - de-identified - version of the weather data for use in replicating the results.</span>
+The code builds on the [Weather and Agriculture project](https://osf.io/8hnz5/), which investigates the integration of weather and socioeconomic data.
 
-This README was last updated on 3 September 2024. 
+## Replication
 
- ## Index
+Stata is the primary language. `projectdo.do` is the master do-file and the required entry point for the replication workflow. Once dependencies and authorized data are in place, the intended workflow is to run the master file to generate all approved analytical outputs.
 
- - [Project Team](#project-team)
- - [Data cleaning](#data-cleaning)
- - [Pre-requisites](#pre-requisites)
- - [Folder structure](#folder-structure)
+### Prerequisites
 
-## Project Team
+1. Clone this repository and install Stata. The master file currently specifies `version 18`; individual scripts include later Stata version headers. Use a Stata installation compatible with the scripts being run.
+2. Obtain the relevant LSMS-ISA data from the [World Bank Microdata Library](https://microdata.worldbank.org/) subject to the applicable access and use conditions. The broader [LSMS-ISA project](https://www.worldbank.org/en/programs/lsms/initiatives/lsms-ISA) and [OSF site](https://osf.io/8hnz5/) provide supporting information.
+3. Obtain authorized access to the harmonized LSMS inputs and household-linked rainfall data required by the scripts. Confidential underlying weather data are held by the World Bank and are not publicly distributed in this repository. Contact Jeffrey D. Michler or Anna Josephson regarding access to permitted de-identified intermediate data.
+4. In the setup section of `projectdo.do`, configure the local repository (`$code`) and external data directory (`$data`). The existing master file uses username-specific paths. Keep machine-specific settings at this level.
+5. Install the required Stata packages. The master file's optional `$pack` switch controls package installation and updates, including blindschemes, mdesc, estout, distinct, winsor2, unique, palettes, catplot, colrspace, carryforward, missings, coefplot, WeatherConfig, and xfill. Review the installation block and any additional dependencies in the scripts before using it. The existing legacy R table scripts require R only if those scripts are part of the selected replication path.
 
-Contributors:
-* Jeffrey D. Michler [jdmichler@arizona.edu] (Conceptualizaiton, Supervision, Visualization, Writing)
-* Anna Josephson [aljosephson@arizona.edu] (Conceptualizaiton, Supervision, Visualization, Writing)
-* Talip Kilic (Conceptualization, Resources, Writing)
-* Siobhan Murray (Conceptualization, Writing)
-* Brian McGreal (Data curation)
-* Alison Conley (Data curation)
-* Emil Kee-Tui (Data curation)
-* Reece Branham (Data curation)
-* Rodrigo Guerra Su (Data curation)
-* Jacob Taylor (Data curation)
-* Kieran Douglas (Data curation)
-
-## Data cleaning
-
-The code in this repository is primarily for replicating the cleaning of the household LSMS-ISA data. This requires downloading this repo and the household data from the World Bank webiste. The `projectdo.do` should then replicate the data cleaning process.
-
-### Pre-requisites
-
-#### Stata req's
-
-  * The data processing and analysis requires a number of user-written
-    Stata programs:
-    1. `weather_command`
-    2. `blindschemes`
-    3. `estout`
-    4. `winsor2`
-    5. `mdesc`
-    6. `distinct`
-
-#### Folder structure
-
-The [OSF project page][1] provides more details on the data cleaning.
-
-For the household cleaning code to run, the public use microdata must be downloaded from the [World Bank Microdata Library][2]. Furthermore, the data needs to be placed in the following folder structure:<br>
+Run in Stata from the configured repository:
 
 ```stata
-weather_and_agriculture
-├────household_data      
-│    └──country          /* one dir for each country */
-│       ├──wave          /* one dir for each wave */
-│       └──logs
-├──weather_data
-│    └──country          /* one dir for each country */
-│       ├──wave          /* one dir for each wave */
-│       └──logs
-├──merged_data
-│    └──country          /* one dir for each country */
-│       ├──wave          /* one dir for each wave */
-│       └──logs
-├──regression_data
-│    ├──country          /* one dir for each country */
-│    └──logs
-└────results_data        /* overall analysis */
-     ├──tables
-     ├──figures
-     └──logs
+do projectdo.do
 ```
 
-  [1]: https://osf.io/8hnz5/
-  [2]: https://www.worldbank.org/en/programs/lsms/initiatives/lsms-ISA
-  [3]: https://openknowledge.worldbank.org/handle/10986/36643
-  [4]: https://github.com/jdavidm/weather_project
-  [5]: https://github.com/AIDELabAZ/privacy_protection
-  [6]: https://github.com/AIDELabAZ/mismeasure_weather
-  [7]: https://github.com/AIDELabAZ/weather_metrics
+**Current status:** The master file establishes the environment, but its weather, household-cleaning and analysis calls are currently commented out. The newer risk-specific scripts in `replication/` are not yet connected to a verified end-to-end workflow, and some legacy paths differ from the present directory layout. The command above is the intended entry point, not a claim that the current version regenerates every manuscript result. Establishing and validating the canonical pipeline is part of the ongoing research work.
+
+## Repository structure
+
+```text
+lsms_risk_ag/
+    projectdo.do                   master setup and replication entry point
+    compile-clean_rb.do            legacy compilation code
+    ethiopia/                      country and wave-specific cleaning code
+    malawi/                        household, weather and wave-specific code
+    niger/
+    nigeria/
+    tanzania/
+    uganda/
+    analysis/                      earlier regression and visualization code
+    replication/                   risk-specific estimation and output code
+    AGENTS.md                      implementation and code-style instructions
+    RESEARCH_PLAN.md               analysis priorities
+    DECISIONS.md                   methodological decision log
+```
+
+Retain the existing country-specific directory layouts and script relationships. The alternatives in `replication/coef_plots_alternatives/` are archived versions from an earlier branch reconciliation, not an additional approved replication pipeline.
+
+## Data and output directories
+
+Keep data, logs, and generated analytical outputs outside the repository, under the existing `$data` root. For example, current risk-specific scripts reference the following layout:
+
+```text
+weather_and_agriculture/           $data
+    raw_lsms_data/                 original survey inputs
+    lsms_base/
+        countries/                 harmonized country data
+        weather/                   household-linked weather inputs
+    lsms_risk_ag_data/
+        refined_data/              country/wave-specific inputs
+        merged_data/               country/wave merged data
+        regression_data/           country-level analysis panels and logs
+        results/                   estimates, tables and figures
+```
+
+Some older scripts also reference `household_data/`, `weather_data/`, `results_data/`, and `output/paper/`. Use the actual approved scripts to determine required inputs and output locations; do not duplicate data simply to recreate legacy directory structures. Retain only data and outputs needed for replication. Do not commit raw or restricted data, local logs, or temporary files.
+
+## Code conventions
+
+All new code must be in Stata and follow the [house style](https://jdavidm.github.io/learn-stata/materials/02-house-style/). Python or other languages require an explicit justification that the task cannot be done in Stata and prior approval. Any approved exception must preserve the project's conventions and run through `projectdo.do`.
+
+Preserve the existing within-file structure, script hierarchy, file naming and data paths. Extend existing code rather than creating redundant scripts. Keep validation tests temporary, remove their scripts and artifacts after verification, and retain necessary checks in the production code. See [AGENTS.md](AGENTS.md) for the complete implementation requirements.
+
+## Related research and contributors
+
+Related repositories from the broader Weather and Agriculture project:
+
+- [Estimating the Impact of Weather on Agriculture](https://github.com/jdavidm/weather_project)
+- [Privacy Protection, Measurement Error, and the Integration of Remote Sensing and Socioeconomic Survey Data](https://github.com/AIDELabAZ/privacy_protection)
+- [The Mismeasure of Weather](https://github.com/AIDELabAZ/mismeasure_weather)
+- [Weather variable selection](https://github.com/AIDELabAZ/weather_metrics)
+
+The underlying data-curation and cleaning work also draws on contributions from Talip Kilic, Siobhan Murray, Brian McGreal, Alison Conley, Emil Kee-Tui, Rodrigo Guerra Su, Jacob Taylor, and Kieran Douglas, as credited in the original repository README.
+
+For questions about the code or data access, contact Jeffrey D. Michler (jdmichler@arizona.edu) or Anna Josephson (aljosephson@arizona.edu).
