@@ -38,6 +38,10 @@ if `"`c(username)'"' == "jdmichler" {
         global 		code  	"C:/Users/jdmichler/git/AIDELabAZ/lsms_risk_ag"
 		global 		data	"C:/Users/jdmichler/OneDrive - University of Arizona/weather_and_agriculture"
     }
+if `"`c(username)'"' == "jdmic" {
+        global 		code  	"C:/Users/jdmic/git/lsms_risk_ag"
+		global 		data	"C:/Users/jdmic/OneDrive - University of Arizona/weather_and_agriculture"
+    }
 if `"`c(username)'"' == "aljos" {
         global 		code  	"C:/Users/aljos/git/lsms_risk_ag"
 		global 		data	"C:/Users/aljos/OneDrive - University of Arizona/weather_and_agriculture"
@@ -100,42 +104,13 @@ if $pack == 1 {
 **# 1 - run weather data cleaning .do file
 ************************************************************************
 
-/*	this code requires access to the weather data sets, which are confidential
-	and held by the World Bank. They are not publically available
-
-	do 			"$code/ethiopia/weather_code/eth_ess_masterdo.do"
-	do 			"$code/malawi/weather_code/mwi_ihs_masterdo.do"
-	do 			"$code/niger/weather_code/ngr_ecvma_masterdo.do"
-	do 			"$code/nigeria/weather_code/nga_ghs_masterdo.do"
-	do 			"$code/tanzania/weather_code/tza_nps_masterdo.do"
-	do 			"$code/uganda/weather_code/uga_unps_masterdo.do"
-*/
 
 ************************************************************************
 **# 2 - run household data cleaning .do files and merge with weather data
 ************************************************************************
 
-/*	this code requires a user to have downloaded the publically available 
-	household data sets and placed them into the folder structure detailed
-	in the readme file accompanying this repo.
-
-	do 			"$code/ethiopia/household_code/eth_hh_masterdo.do"
-	do 			"$code/malawi/household_code/mwi_hh_masterdo.do"
-	do 			"$code/niger/household_code/ngr_hh_masterdo.do"
-	do 			"$code/nigeria/household_code/nga_hh_masterdo.do"
-	do 			"$code/tanzania/household_code/tza_hh_masterdo.do"
-	do 			"$code/uganda/household_code/uga_hh_masterdo.do"
-*/
 
 ************************************************************************
 **# 3 - run analysis .do files
 ************************************************************************
-/*
-	do			"$code/analysis/viz_code/sum_table.do"
-	do			"$code/analysis/viz_code/sum_vis.do"
-	do			"$code/analysis/viz_code/r2_vis.do"
-	do			"$code/analysis/viz_code/pval_vis.do"
-	do			"$code/analysis/viz_code/coeff_vis.do"
-	do			"$code/analysis/viz_code/coeff_lc_vis.do"
-	do			"$code/analysis/viz_code/coeff_mc_vis.do"
-*/
+
