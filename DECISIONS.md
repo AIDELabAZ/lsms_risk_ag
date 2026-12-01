@@ -9,7 +9,7 @@ This log distinguishes decisions explicitly made by the research team, verified 
 - Use a paper-specific ChatGPT project for economic reasoning, research design and interpretation; a local Codex/Work project rooted in this repository for acquisition and implementation; and AERA for late-stage writing.
 - Maintain the research agenda and approved methodological decisions in this repository. Keep restricted inputs and private research materials in the authorized research environment, not in Git.
 - Initial journal target is AJAE. Do not begin submission-oriented prose revisions before addressing the substantive analyses.
-- The seven-priority sequence in RESEARCH_PLAN.md is the team's current analysis order. Develop the Monte Carlo design before commissioning its implementation.
+- The original seven-priority sequence in RESEARCH_PLAN.md was subsequently superseded by the replication-first, four-task program below. The deferred items remain in the research plan.
 - The existing three-country sample (ETH, MWI, NGA) is not a binding constraint on future analysis. Country selection can change with credible IVs and adequate data support. Do not select countries on favorable estimates or significance.
 
 **Verified repository facts**
@@ -55,6 +55,21 @@ This log distinguishes decisions explicitly made by the research team, verified 
 **Verified limitation**
 
 The existing projectdo.do contains commented-out execution blocks and does not yet connect the risk-specific estimation scripts into a verified end-to-end workflow. The documentation establishes the required standard; it does not establish that replication is currently pushbutton. Canonical pipeline selection and execution verification remain outstanding. No analytical code was changed in this documentation update.
+
+## 2026-12-01: Replication-first implementation sequence
+
+**Approved by the research team**
+
+- Task 1 is the exclusive first priority: restore pushbutton replication of the current draft from projectdo.do, leaving confidential weather-cleaning calls disabled. Debug and repair existing files only; no new repository files and no substantive estimator changes at this stage. Work directly on local main. The research team must review replication evidence and authorize publication under the existing branch protection before subsequent tasks begin.
+- Once Task 1 is complete and accepted, Tasks 2-4 run concurrently in separate Codex conversations and branches from the same accepted main commit: Monte Carlo simulations, daily rainfall-disagreement KDE figures, and correction of the estimation methodology. The previous agenda items not included in these four tasks are deferred, not abandoned.
+- The requested main/mc_sim, main/sum_diff and main/analysis refs cannot coexist with main in Git. Use mc_sim, sum_diff and analysis instead. Isolate local worktrees and external outputs/logs; do not overwrite baseline artifacts or run concurrent jobs that rewrite the same data.
+- Develop and approve detailed Monte Carlo and daily rainfall-disagreement designs before their implementations. Task 4 has a candidate implementation specification in RESEARCH_PLAN.md based on the supplied methodological assessment. The eventual estimator, moment-specific identification and inference remain subject to review.
+
+**Verified pre-baseline code observation**
+
+The all_models_eth.do, all_models_mwi.do and all_models_nga.do variants in replication/ already construct squared/cubed conditional-mean residuals. The all_models_*_v09.do variants use powers of the standardized outcome; other variants also exist. Which code generated the manuscript is unresolved until Task 1. Do not describe the entire current pipeline as using outcome powers, or infer that the published Mulungu paper contains a coding error from its supplied do-file alone.
+
+**Status:** No Stata code has been run or modified in establishing this sequence. The baseline has not been replicated, the task branches have not been created, and no new estimator or instrument has been validated.
 
 ## Entry convention
 

@@ -59,7 +59,7 @@ Follow the [house style](https://jdavidm.github.io/learn-stata/materials/02-hous
 ## Git and task workflow
 
 1. Identify the approved task in RESEARCH_PLAN.md and review DECISIONS.md. Obtain approval for unresolved methodological choices and any language exception.
-2. Synchronize with main and create a task-specific branch, preserving uncommitted user work. Keep changes scoped to that task.
+2. Follow the sequencing and branch assignments in RESEARCH_PLAN.md. The baseline replication task is explicitly authorized to work directly on local main, without new repository files. Do not publish to protected main or bypass rules without the research team's authorization. No other implementation starts until the accepted baseline is synchronized to remote main. Thereafter create separate task branches from the same accepted main commit, using isolated worktrees and output/log locations; preserve uncommitted user work and keep each task scoped.
 3. Implement using the existing script hierarchy and house style. Run the smallest meaningful validation first, then the approved analysis through projectdo.do when inputs and runtime permit.
 4. Remove temporary tests, fixtures and diagnostic artifacts. Report files changed, commands, seeds, inputs, checks actually run, results, output locations and limitations concisely. Update DECISIONS.md only for consequential decisions; distinguish approved decisions from proposals.
 5. Review the diff and verify no extraneous files are present. When authorized to push, open a pull request. Do not directly push to protected main, bypass protections, merge, force-push, delete branches or perform destructive operations without explicit authorization.
