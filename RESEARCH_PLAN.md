@@ -30,7 +30,7 @@ Design a fully synthetic experiment and a semi-synthetic experiment using househ
 
 First verify recovery with correctly measured rainfall and correctly specified technology. Distinguish finite-sample bias, moment-approximation error, weak identification and estimator failure from the effect of rainfall mismeasurement. Introduce controlled measurement discrepancies; calibrate plausible scenarios with the daily rainfall comparison without treating any product as observed truth. Include fixed preferences and, as a separate scenario, genuine post-shock preference changes. Do not choose a DGP to guarantee a sign reversal.
 
-Deliverables: approved mathematical design; reproducible simulation code; bias, RMSE, coverage, sign-error and failure-rate summaries; sensitivity to sample size, identification and measurement scenarios. Preserve simulation draws and seeds as appropriate. A failure to recover the oracle parameters must be investigated before attributing failures to rainfall.
+Deliverables: approved mathematical design; reproducible simulation code; bias, RMSE, coverage, sign-error and failure-rate summaries; sensitivity to sample size, identification and measurement scenarios. Record reproducible seeds and retain only necessary results; keep draws in memory or temporary storage unless their permanent retention is approved and essential for replication. A failure to recover the oracle parameters must be investigated before attributing failures to rainfall.
 
 ### 2. Rainfall disagreement (9.d)
 
@@ -81,4 +81,6 @@ The initial seven tasks do not exhaust the manuscript assessment. Remaining work
 
 ## Completion standard
 
-For each task, retain the approved design, exact inputs and commit, executable code, run instructions, validation results, machine-readable output, limitations and interpretation. Record consequential decisions in DECISIONS.md. A task is complete only when its required outputs and checks have actually been produced and reviewed.
+Implement all approved analyses in Stata following AGENTS.md, using the established script hierarchy and calling them through projectdo.do. Use another language only when the task cannot be accomplished in Stata and the research team explicitly approves an exception. Extend existing scripts rather than creating standalone pipelines. Before considering the analysis complete, verify the actual run through the master do-file wherever authorized data and the runtime are available.
+
+Retain the approved design, exact input/commit references, essential outputs and reproducible seeds. Use existing logs, task summaries and DECISIONS.md for verification results, limitations and consequential decisions. Do not create separate documentation, test suites, debug copies or intermediate datasets merely to satisfy deliverables. Delete temporary tests and their artifacts after validation; report any blocked checks. A task is complete only when its required outputs and checks have actually been produced and reviewed.

@@ -42,6 +42,20 @@ This log distinguishes decisions explicitly made by the research team, verified 
 - Bootstrap of all estimation stages, paired specification comparisons and spatial/assignment-level dependence.
 - Choice of final visualizations and manuscript contribution conditional on the results.
 
+## 2026-12-01: Implementation conventions
+
+**Approved by the research team**
+
+- Stata is mandatory for new code unless the required task cannot be done in Stata; Python is an exception, not an alternative default. New Stata code must follow the published house style exactly. Apply a language-appropriate version of that style to an approved Python exception.
+- Preserve the existing internal organization of do-files and the relationships between master, country, wave, cleaning, estimation and output scripts. Extend the existing files rather than introducing parallel pipelines.
+- All approved analytical work must be executable from projectdo.do, after authorized data and dependencies are configured. No separate manual analytical steps.
+- Minimize new scripts, data files and other artifacts. Tests may be written and executed to verify implementation, but temporary tests and their outputs must be removed once verification succeeds. Retain useful production-code checks and concise verification records in existing logs or task summaries.
+- AGENTS.md defines the implementation rules. The Python adaptation uses Python's required indentation and syntax while preserving the Stata house style's logical organization.
+
+**Verified limitation**
+
+The existing projectdo.do contains commented-out execution blocks and does not yet connect the risk-specific estimation scripts into a verified end-to-end workflow. The documentation establishes the required standard; it does not establish that replication is currently pushbutton. Canonical pipeline selection and execution verification remain outstanding. No analytical code was changed in this documentation update.
+
 ## Entry convention
 
 For each consequential decision, record the date, decision or proposal, rationale/evidence, alternatives rejected, approval status, relevant commit or reproducible output reference, and remaining concerns. Do not record a proposed change as approved or a planned analysis as completed. Keep sensitive source details in the authorized private research environment.
