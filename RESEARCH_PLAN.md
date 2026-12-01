@@ -11,9 +11,9 @@ The research team's revised instructions on 1 December 2026 supersede the previo
 | Task | Codex conversation | Branch | Status and dependency |
 |---|---|---|---|
 | 1 | Restore baseline replication | main | Authorized first; no other implementation until accepted |
-| 2 | Monte Carlo simulations | mc_sim | Task 1 complete; synthetic model class approved; implementation specification below |
-| 3 | Daily rainfall disagreement | sum_diff | Task 1 complete; data scope and figure design approved; implementation specification below |
-| 4 | Correct estimation methodology | analysis | Task 1 complete; implementation specification below |
+| 2 | Monte Carlo simulations | mc_sim | After Task 1 is accepted; initial simulation design approved |
+| 3 | Daily rainfall disagreement | sum_diff | After Task 1 is accepted; rainfall implementation plan approved |
+| 4 | Correct estimation methodology | analysis | After Task 1 is accepted; implementation specification below |
 
 Git cannot have branches named main/mc_sim, main/sum_diff or main/analysis while main exists. The shorter branch names retain the requested task identifiers. Do not create the three branches before the baseline is accepted.
 
@@ -37,9 +37,9 @@ All tasks must comply with AGENTS.md: Stata first, exact house style, minimal fi
 
 **Purpose and approved scope:** Use a fully synthetic, stylized economic model with a mean-variance-third-central-moment objective. The objective is exact by construction, not a Taylor approximation to an independently specified utility function. Do not calibrate the DGP to LSMS-ISA data, introduce a semi-synthetic experiment, or add an expected-utility experiment in this task. These are possible extensions only with further approval. Task 3 is not a prerequisite for this simulation.
 
-### 2.1 Proposed executable DGP
+### 2.1 Approved initial executable DGP
 
-The following parameterization is an initial implementation specification for review; the research team approved the model class, not every numerical value. Use Stata/Mata and analytic solutions wherever possible. Document parameter settings and verify mathematical feasibility before simulation.
+The research team has approved the following parameterization for the first simulation attempt. Approval is conditional on mathematical and computational validation, not a claim that the estimator recovers the targets. Use Stata/Mata and analytic solutions wherever possible. Document parameter settings and verify mathematical feasibility before simulation.
 
 - Let f and s be continuous nonnegative fertilizer and improved-seed choices in synthetic input units, bounded by [0, 2]. Let R be a centered synthetic rainfall-environment index known at the time of choice. This deliberately abstracts from uncertainty about rainfall at planting; the stochastic production innovation is realized after input choices.
 - Conditional mean: m1 = 5 + a_i + l_t + 0.7*R + 2.4*f + 2.2*s - 0.6*f^2 - 0.5*s^2 + 0.15*f*s.
@@ -60,7 +60,7 @@ The following parameterization is an initial implementation specification for re
 
 ### 2.3 Execution and acceptance
 
-Use reproducible random seeds and common simulated draws across methods and measurement scenarios. Start with a small validation run, then use a proposed panel of 1,000 households and T = 4 and T = 20 to distinguish short-panel effects. Start with 500 Monte Carlo replications per scenario; determine an adequate full-procedure household-cluster bootstrap replication count and feasible, prespecified coverage subset from runtime and precision checks before inspecting comparative results. Report Monte Carlo uncertainty and successful replication counts. Adjust computational settings only for documented precision or runtime reasons; do not use a smoke-test replication count for substantive conclusions.
+Use reproducible random seeds and common simulated draws across methods and measurement scenarios. Start with a small validation run, then use the approved initial panel of 1,000 households and T = 4 and T = 20 to distinguish short-panel effects. Start with 500 Monte Carlo replications per scenario; determine an adequate full-procedure household-cluster bootstrap replication count and feasible, prespecified coverage subset from runtime and precision checks before inspecting comparative results. Report Monte Carlo uncertainty and successful replication counts. Adjust computational settings only for documented precision or runtime reasons; do not use a smoke-test replication count for substantive conclusions.
 
 Deliverables: executable Stata simulation, oracle and moment checks, bias, RMSE, sign-error rates, interval coverage where full-procedure inference is implemented, rank/failure rates, and compact summary tables/figures. Preserve only necessary outputs and reproducible seeds; use temporary storage for draws and validation and delete scratch files. A failure of oracle recovery blocks interpretation. The approved model class does not guarantee that a finite-sample FE/IV estimator recovers the targets; that is what the experiment tests.
 
