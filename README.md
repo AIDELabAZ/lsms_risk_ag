@@ -28,7 +28,21 @@ The default `all` stage assembles country panels from preserved wave inputs, run
 
 Country stages are `mwi`, `eth` and `nga`; `validate` checks completed outputs. For example, `do projectdo.do mwi 1000` runs Malawi through the master. A repetition count of 0 selects a point-estimate diagnostic; smaller diagnostic bootstrap counts write `_diagnostic` outputs and are not final inference. The explicit `prepare` stage rebuilds wave data from the later harmonized base and raw survey inputs; those data need not reproduce the historical thesis panel. Confidential weather cleaning remains disabled. The historical Ethiopia debug input is an authorized prerequisite; its missing original construction is not claimed to have been recovered.
 
-**Current validation status:** Verified locally on 2 December 2026 through the master preparation stage, full country runs requesting 1,000 draws per specification, and aggregate validation. All 54 ETH, 84 MWI and 84 NGA specifications and six PNG/EPS figure pairs were regenerated. ETH/NGA coefficients and bootstrap SEs match the preserved results exactly at stored precision; MWI matches the published Table 4.2 ranges and Figure 4.2. All six figures visually match the thesis references, with higher-resolution PNG exports. Historical NGA failed draws are recorded as described above. Research-team acceptance and remote synchronization remain separate steps.
+**Current validation status:** Verified locally on 2 December 2026 through the master preparation stage, full country runs requesting 1,000 draws per specification, and aggregate validation. All 54 ETH, 84 MWI and 84 NGA specifications and six PNG/EPS figure pairs were regenerated. ETH/NGA coefficients and bootstrap SEs match the preserved results exactly at stored precision; MWI matches the published Table 4.2 ranges and Figure 4.2. All six figures visually match the thesis references, with higher-resolution PNG exports. Historical NGA failed draws are recorded as described above. The research team accepted the analytical baseline at `03ff8a300a6322dc54d8d6aca919baa48fb91571`, which is on GitHub main.
+
+### Task 4 estimator comparison
+
+Run `projectdo.do` from the analysis worktree and supply its absolute path as the fourth argument. Use an empty third argument for the configured preserved source tree.
+
+```stata
+do projectdo.do analysis 0 "" "path/to/analysis/worktree"
+do projectdo.do analysis_nga 2 "" "path/to/analysis/worktree" household
+do projectdo.do analysis_audit 100 "" "path/to/analysis/worktree"
+```
+
+The `analysis` stage fits all three countries. Use `analysis_eth`, `analysis_mwi` or `analysis_nga` for a single country. The point estimate comparison joins the read-only Task 1 `*_results_replication.dta` files by specification and writes `*_results_analysis_points.dta`. A positive repetition count uses the full-procedure bootstrap with seed 2045 and a fixed standardization scale. The fifth argument selects `household` or `ea` resampling and defaults to the household diagnostic. The bootstrap outputs and logs carry the unit and repetition count in their names. `analysis_audit` replays the six historical Nigeria systems with failed draws. It uses the requested number of historical row resamples and logs the return codes.
+
+Task 4 reads the accepted Malawi and Nigeria panels and the preserved Ethiopia debug panel. It uses `xtivreg2`, `ivreg2` and `ranktest` for conditional first-stage diagnostics. Candidate estimates are on the standardized production-value scale and in USD per hectare units. The bootstrap compares the two procedures on matched eligible observations within each specification and draw. The two-draw command checks execution. Production inference requires approval of the cluster unit and replication count.
 
 ## Repository structure
 

@@ -24,9 +24,11 @@
 ************************************************************************
 
 * select the master-file stage
-	args			stage repetitions source_root
+	args			stage repetitions source_root code_root cluster_unit
 	if "`stage'" == "" local stage all
-	if !inlist("`stage'", "all", "prepare", "mwi", "eth", "nga", "validate") exit 198
+	if !inlist("`stage'", "all", "prepare", "mwi", "eth", "nga", "validate") & ///
+			!inlist("`stage'", "analysis", "analysis_eth", "analysis_mwi", ///
+			"analysis_nga", "analysis_audit") exit 198
 
 * set $pack to 0 to skip package installation
 	global 			pack 	0
@@ -59,6 +61,20 @@ if `"`c(username)'"' == "rbrnhm" {
     }	
 	 
 
+* use the calling worktree explicitly for the estimator comparison
+	if strmatch("`stage'", "analysis*") {
+		if `"`code_root'"' == "" {
+			display as error "supply the analysis worktree as the fourth master argument"
+			exit 198
+		}
+		global			code `"`code_root'"'
+		confirm file		"$code/projectdo.do"
+		if "`repetitions'" == "" local repetitions 0
+		if "`cluster_unit'" == "" local cluster_unit household
+		if !inlist("`cluster_unit'", "household", "ea") exit 198
+		global			task4_cluster `cluster_unit'
+	}
+
 * freeze the historical inputs and isolate regenerated outputs
 	if "`repetitions'" == "" local repetitions 1000
 	global			bootstrap_reps `repetitions'
@@ -84,7 +100,7 @@ if $pack == 1 {
     #delimit ;		
 	loc userpack = "blindschemes mdesc estout distinct winsor2 unique 
                     palettes catplot colrspace carryforward missings 
-                    coefplot" ;
+                    coefplot ivreg2 ranktest xtivreg2" ;
     #delimit cr
 	
 	* install packages that are on ssc	
@@ -118,6 +134,24 @@ if $pack == 1 {
 		set scheme plotplain, perm
 		set more off
 }
+
+* run the corrected analysis from the accepted panels using task-specific names
+	if strmatch("`stage'", "analysis*") {
+		which			xtivreg2
+		which			ivreg2
+		which			ranktest
+		global			task4_reference "$data/lsms_risk_ag_data/results"
+		global			task4_output "$data/lsms_risk_ag_data/results"
+		global			task4_logs "$data/lsms_risk_ag_data/regression_data/logs"
+		do			"$code/replication/regressions.do" task4
+		foreach cc in eth mwi nga {
+			if !inlist("`stage'", "analysis", "analysis_`cc'") ///
+					& !("`stage'" == "analysis_audit" & "`cc'" == "nga") continue
+			confirm file		"$task4_reference/`cc'_results_replication.dta"
+			do			"$code/replication/all_models_`cc'.do" `stage'
+		}
+		exit
+	}
 
 * record preparation runs outside the repository
 	global			logout "$data/lsms_risk_ag_data/regression_data/logs"

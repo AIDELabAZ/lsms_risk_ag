@@ -20,6 +20,8 @@
 **# 0 - setup
 ********************************************************************************
 
+	args			stage
+
 	global root   	"$data/lsms_risk_ag_data/regression_data/nigeria"
 	global export 	"$data/lsms_risk_ag_data/results"
 	global figures 	"$data/lsms_risk_ag_data/results/figures"
@@ -27,7 +29,16 @@
 	global logout 	"$data/lsms_risk_ag_data/regression_data/logs"
 
 	cap 	log 	close
-	log 	using 	"$logout/model_comparisons_nga${result_suffix}", append
+	if strmatch("`stage'", "analysis*") {
+		local			run analysis_points
+		if $bootstrap_reps > 0 local run analysis_${task4_cluster}_$bootstrap_reps
+		if "`stage'" == "analysis_audit" local run analysis_audit_$bootstrap_reps
+		log using		"$task4_logs/model_comparisons_nga_`run'", append
+		display as text		"Task 4 source: $code/replication/all_models_nga.do"
+	}
+	else {
+		log 	using 	"$logout/model_comparisons_nga${result_suffix}", append
+	}
 
 
 ********************************************************************************
@@ -48,6 +59,15 @@
 	gen 		std_f2 = std_f^2
 	gen 		std_s2 = std_s^2
 	gen 		std_fs = std_f * std_s
+
+* retain the outcome scale from the same country panel used for standardization
+	if strmatch("`stage'", "analysis*") {
+		tempvar			revenue
+		generate double		`revenue' = harvest_value_USD / plot_area_GPS
+		summarize		`revenue'
+		local			outcome_sd = r(sd)
+		drop			`revenue'
+	}
 
 	local rain 	v01_rf1 v05_rf1 v01_rf2 v05_rf2 v01_rf3 v05_rf3 v01_rf4 v05_rf4 ///
 					v01_rf5 v05_rf5 v01_rf6 v05_rf6
@@ -75,6 +95,14 @@
 ********************************************************************************
 **# 2 - regressions across rainfall metrics and weather sources
 ********************************************************************************
+
+* use the thesis country's preprocessing, instruments and specification grid
+	if strmatch("`stage'", "analysis*") {
+		risk_task4		nga "`rain'" "`lag'" "`shck1'" "`shck2'" "`shck3'" ///
+					"hh_electricity_access extension dist_popcenter dist_road dist_market maize_ea_p" `outcome_sd' `stage'
+		log close
+		exit
+	}
 
 * allow a point-estimate diagnostic without changing the production bootstrap
 	local			resample
