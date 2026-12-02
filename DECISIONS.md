@@ -183,6 +183,14 @@ The 222,000 requested bootstrap draws produced 221,025 complete draws: ETH 54,00
 
 Historical replication requires the preserved April wave/weather inputs and Ethiopia's nitrogen/debug panel; the missing original debug-data construction remains a documented prerequisite, not a recovered raw-data step. The later harmonized-base prepare stage is verified but yields different panels from the thesis inputs. All original reference inputs/results/figures remain unchanged outside Git. The user's conditional local-main commit authorization is satisfied by these completed checks; research-team acceptance, remote publication and Tasks 2-4 remain pending.
 
+## 2026-12-02: Task 1 accepted and baseline frozen
+
+The research team explicitly accepted the completed baseline replication and authorized committing and pushing the acceptance documentation to main. Task 1 is complete. The accepted analytical baseline is commit [`03ff8a300a6322dc54d8d6aca919baa48fb91571`](https://github.com/AIDELabAZ/lsms_risk_ag/commit/03ff8a300a6322dc54d8d6aca919baa48fb91571), "Restore thesis figure replication for ETH MWI and NGA". A fresh git fetch and direct GitHub remote-ref check confirmed that local main, origin/main and GitHub refs/heads/main all pointed to this exact SHA before the documentation update. Later documentation-only commits do not change this accepted analytical baseline.
+
+Acceptance covers the previously completed 54 ETH, 84 MWI and 84 NGA specifications and all six thesis figures, with the verification evidence recorded above. It retains the preserved April input requirements, the prerequisite Ethiopia nitrogen/debug panel whose original construction was not recovered, and Nigeria's 975 historical failed bootstrap draws across six systems. Malawi's acceptance rests on its published ranges and figure comparison, not an unavailable original numerical SE dataset. These documented limits remain part of the accepted baseline; the acceptance supersedes earlier pending-acceptance status entries without revising their historical execution records.
+
+Use the accepted SHA as the immutable common parent and analytical reference for Tasks 2-4 under RESEARCH_PLAN.md. Their baseline acceptance and synchronization prerequisites are satisfied, but none of those tasks is started here. This change is limited to RESEARCH_PLAN.md, DECISIONS.md and README.md; no code, data or analytical outputs are changed and no estimation is rerun. The user explicitly authorized publication of these documentation changes to main through the normal Git workflow.
+
 ## Entry convention
 
 For each consequential decision, record the date, decision or proposal, rationale/evidence, alternatives rejected, approval status, relevant commit or reproducible output reference, and remaining concerns. Do not record a proposed change as approved or a planned analysis as completed. Keep sensitive source details in the authorized private research environment.

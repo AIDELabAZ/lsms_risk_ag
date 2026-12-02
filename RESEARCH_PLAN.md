@@ -6,14 +6,14 @@ Assess whether measurement of the agricultural production environment changes th
 
 ## Current work program
 
-The research team's revised instructions on 1 December 2026 supersede the previous sequencing. Task 1 is the exclusive first implementation priority. Tasks 2-4 begin only after Task 1 is completed and accepted, then proceed concurrently in separate Codex conversations and separate branches based on the same verified main commit.
+The research team's revised instructions on 1 December 2026 supersede the previous sequencing. Task 1 was completed and explicitly accepted on 2 December 2026. The accepted baseline is available on GitHub main. Tasks 2-4 may now proceed concurrently in separate Codex conversations and separate branches based on the same accepted baseline; none is started by this documentation update.
 
 | Task | Codex conversation | Branch | Status and dependency |
 |---|---|---|---|
-| 1 | Restore baseline replication | main | Replication verified locally; team acceptance and remote synchronization pending |
-| 2 | Monte Carlo simulations | mc_sim | After Task 1 is accepted; initial simulation design approved |
-| 3 | Daily rainfall disagreement | sum_diff | After Task 1 is accepted; rainfall implementation plan approved |
-| 4 | Correct estimation methodology | analysis | After Task 1 is accepted; implementation specification below |
+| 1 | Restore baseline replication | main | Complete and accepted 2 December 2026; baseline 03ff8a3 available on GitHub main |
+| 2 | Monte Carlo simulations | mc_sim | Ready, not started; initial simulation design approved |
+| 3 | Daily rainfall disagreement | sum_diff | Ready, not started; rainfall implementation plan approved |
+| 4 | Correct estimation methodology | analysis | Ready, not started; implementation specification below |
 
 Git cannot have branches named main/mc_sim, main/sum_diff or main/analysis while main exists. The shorter branch names retain the requested task identifiers. Do not create the three branches before the baseline is accepted.
 
@@ -23,9 +23,11 @@ All tasks must comply with AGENTS.md: Stata first, exact house style, minimal fi
 
 **Objective:** Restore the existing workflow so a single run of projectdo.do produces the results in the current draft, before making any substantive change to estimation.
 
+**Accepted baseline, 2 December 2026:** Task 1 is complete. The research team explicitly accepted commit [`03ff8a300a6322dc54d8d6aca919baa48fb91571`](https://github.com/AIDELabAZ/lsms_risk_ag/commit/03ff8a300a6322dc54d8d6aca919baa48fb91571), "Restore thesis figure replication for ETH MWI and NGA". This commit is the immutable analytical baseline and common parent for Tasks 2-4. Its presence on GitHub main was confirmed before this documentation update. Subsequent documentation-only commits do not change the accepted analytical baseline. Acceptance retains the preserved-input prerequisites and historical inference limitations recorded in README.md and DECISIONS.md; estimation was not rerun for this acceptance record.
+
 **Comparison target, updated 1 December 2026:** The research team identified the student's thesis (`reeces_thesis.pdf`, source last edited 28 April 2025) as the authoritative historical target, superseding the November 2026 journal draft for replication comparisons. Use its Figures 4.1-4.3 and the preserved April 2025 outputs/logs to reconstruct the generating code. The team's latest instruction restores nitrogen for Ethiopia and retains total fertilizer for Malawi and Nigeria, superseding the earlier Ethiopia fertilizer change. Fix the remaining replication bugs in existing do-files, run the full workflow and commit to local main only after the thesis figures are reproduced. No new code files. See DECISIONS.md for provenance and validation limits.
 
-**Implementation.** Work directly on the local main branch. This is an explicit exception to the ordinary task-branch rule, not permission to disable protections or bypass the remote ruleset. The research team will authorize publication of the verified main commit under the existing protection settings. No other task starts until the accepted baseline is committed and synchronized to remote main.
+**Implementation.** Task 1 was authorized to work directly on the local main branch as an explicit exception to the ordinary task-branch rule. The research team has now accepted the baseline and authorized committing and pushing this acceptance documentation to main under the existing protection settings. This does not authorize disabling protections or bypassing the remote ruleset. The accepted baseline is committed and available on remote main; subsequent implementation uses the separate task branches specified above.
 
 1. Establish the exact manuscript draft to replicate, required Stata version/packages, available authorized inputs and current outputs. Inspect projectdo.do, existing country/wave do-files, compilation/append scripts, and replication/ and analysis/ scripts. Identify the actual scripts and data versions used to generate the draft. Preserve original inputs and reference results outside Git; use Git history rather than copying scripts.
 2. Uncomment and activate the household data preparation and analysis calls in projectdo.do. Leave the confidential weather-cleaning do-files commented out; use the existing authorized processed weather inputs. Correct obsolete paths and incomplete or out-of-order calls within the existing master and subordinate files. Ensure the risk-specific estimates, descriptive tables and figures required by the draft are called in their appropriate dependency order. Reconcile redundant or obsolete calls rather than blindly running competing pipelines.
@@ -33,7 +35,7 @@ All tasks must comply with AGENTS.md: Stata first, exact house style, minimal fi
 4. Run the repaired workflow from a clean Stata session. Compare the generated sample sizes, wave/country coverage, descriptive statistics, estimated coefficients and standard errors, specification identifiers/counts, tables and figure data with the current draft and any verified reference output. Compare numerical values at the available precision and distinguish rounding/formatting from material differences. Identify random seeds and bootstrap settings. Check that the workflow regenerates the actual outputs, not merely that it completes without an error. Where draft tables conflict internally or original inputs/outputs are unavailable, document the exact mismatch and its cause if known; do not tune the code to reproduce a transcription error or fabricate a match.
 5. Review the diff, confirm no new files or artifacts are tracked, and record the commands, changes, numerical comparisons, remaining blockers and accepted commit in existing logs/task summary and DECISIONS.md. Update README.md's replication status only after verification.
 
-**Completion gate:** projectdo.do runs the required nonweather workflow end to end, and the research team reviews evidence that it reproduces the current draft, with any genuinely unavoidable discrepancies explicitly resolved or accepted. A successful run alone is insufficient. If a missing input or unexplained material discrepancy blocks replication, stop and report the blocker. No Tasks 2-4 may begin before the team accepts the baseline. Once accepted, record the exact main commit SHA and use it as the common parent for all three branches.
+**Completion gate, satisfied 2 December 2026:** The research team accepted the completed replication and its documented prerequisites and limitations at commit 03ff8a300a6322dc54d8d6aca919baa48fb91571. The execution and comparison evidence is recorded in DECISIONS.md. A successful run alone is insufficient for acceptance; any future missing input or unexplained material discrepancy must still be reported. Use the accepted baseline SHA above as the common parent for all three subsequent task branches.
 
 ## Task 2. Monte Carlo simulations (mc_sim; comment 8.e)
 
