@@ -26,7 +26,8 @@
 * select the master-file stage
 	args			stage repetitions source_root
 	if "`stage'" == "" local stage all
-	if !inlist("`stage'", "all", "prepare", "mwi", "eth", "nga", "validate") exit 198
+	if !inlist("`stage'", "all", "prepare", "mwi", "eth", "nga", "validate", ///
+				"mc_sim", "mc_check") exit 198
 
 * set $pack to 0 to skip package installation
 	global 			pack 	0
@@ -58,6 +59,21 @@ if `"`c(username)'"' == "rbrnhm" {
 		global 		data	"C:/Users/rbrnhm/OneDrive - University of Arizona/weather_and_agriculture"
     }	
 	 
+
+* prefer the current task checkout when running from its repository root
+	capture confirm file "`c(pwd)'/analysis/reg_code/mc_sim.do"
+	if !_rc global code "`c(pwd)'"
+
+* run the self-contained simulation before any baseline setup
+	local			mc_output "$data/lsms_risk_ag_data/results/mc_sim"
+	if inlist("`stage'", "mc_sim", "mc_check") {
+		global			code "`c(pwd)'"
+		confirm file	"$code/analysis/reg_code/mc_sim.do"
+		if `"`source_root'"' != "" local mc_output `"`source_root'"'
+		if "`stage'" == "mc_check" & `"`source_root'"' == "" exit 198
+		do				"$code/analysis/reg_code/mc_sim.do" "`stage'" `"`mc_output'"'
+		exit
+	}
 
 * freeze the historical inputs and isolate regenerated outputs
 	if "`repetitions'" == "" local repetitions 1000
@@ -344,6 +360,11 @@ if $pack == 1 {
 	}
 * close the audit log
 	log close
+
+* run approved synthetic analysis after the baseline in a full replication
+	if "`stage'" == "all" {
+		do				"$code/analysis/reg_code/mc_sim.do" mc_sim "`mc_output'"
+	}
 
 /* END */
 
