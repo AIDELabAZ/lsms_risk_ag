@@ -24,9 +24,9 @@
 ************************************************************************
 
 * select the master-file stage
-	args			stage repetitions source_root
+	args			stage repetitions source_root code_root
 	if "`stage'" == "" local stage all
-	if !inlist("`stage'", "all", "prepare", "mwi", "eth", "nga", "validate") exit 198
+	if !inlist("`stage'", "all", "prepare", "mwi", "eth", "nga", "validate", "sum_diff") exit 198
 
 * set $pack to 0 to skip package installation
 	global 			pack 	0
@@ -58,6 +58,22 @@ if `"`c(username)'"' == "rbrnhm" {
 		global 		data	"C:/Users/rbrnhm/OneDrive - University of Arizona/weather_and_agriculture"
     }	
 	 
+
+* use the invoking checkout and isolate the standalone rainfall stage
+	if `"`code_root'"' == "" & "`stage'" == "sum_diff" local code_root "`c(pwd)'"
+	if `"`code_root'"' != "" global code `"`code_root'"'
+	if "`stage'" == "sum_diff" {
+		if `"`source_root'"' != "" global data `"`source_root'"'
+		confirm		file "$code/projectdo.do"
+		global		export "$data/lsms_risk_ag_data/results/sum_diff"
+		global		figures "$export"
+		global		logout "$data/lsms_risk_ag_data/regression_data/logs/sum_diff"
+		cap mkdir	"$export"
+		cap mkdir	"$logout"
+		set more off
+		do			"$code/replication/sum_diff.do"
+		exit
+	}
 
 * freeze the historical inputs and isolate regenerated outputs
 	if "`repetitions'" == "" local repetitions 1000
