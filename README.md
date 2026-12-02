@@ -15,7 +15,7 @@ Stata is the primary language. `projectdo.do` is the master do-file and the requ
 1. Clone this repository and install Stata. The master file currently specifies `version 18`; individual scripts include later Stata version headers. Use a Stata installation compatible with the scripts being run.
 2. Obtain the relevant LSMS-ISA data from the [World Bank Microdata Library](https://microdata.worldbank.org/) subject to the applicable access and use conditions. The broader [LSMS-ISA project](https://www.worldbank.org/en/programs/lsms/initiatives/lsms-ISA) and [OSF site](https://osf.io/8hnz5/) provide supporting information.
 3. Obtain authorized access to the harmonized LSMS inputs and household-linked rainfall data required by the scripts. Confidential underlying weather data are held by the World Bank and are not publicly distributed in this repository. Contact Jeffrey D. Michler or Anna Josephson regarding access to permitted de-identified intermediate data.
-4. In the setup section of `projectdo.do`, configure the local repository (`$code`) and external data directory (`$data`). The existing master file uses username-specific paths. Keep machine-specific settings at this level.
+4. In the setup section of `projectdo.do`, configure the local repository (`$code`) and external output/data directory (`$data`). The master uses the preserved April 2025 source tree for thesis replication. On the configured Windows machine this is the corresponding Dropbox `weather_and_agriculture` tree; a different preserved source root can be supplied as the third master-file argument. Keep machine-specific settings at this level. Required historical inputs include the prepared country-wave files under `lsms_risk_ag_data/merged_data/`, the processed `lsms_base/weather/weather.dta`, and Ethiopia's preserved `regression_data/ethiopia/eth_complete_debug.dta`.
 5. Install the required Stata packages. The master file's optional `$pack` switch controls package installation and updates, including blindschemes, mdesc, estout, distinct, winsor2, unique, palettes, catplot, colrspace, carryforward, missings, coefplot, WeatherConfig, and xfill. Review the installation block and any additional dependencies in the scripts before using it. The existing legacy R table scripts require R only if those scripts are part of the selected replication path.
 
 Run in Stata from the configured repository:
@@ -24,7 +24,11 @@ Run in Stata from the configured repository:
 do projectdo.do
 ```
 
-**Current status:** The master file establishes the environment, but its weather, household-cleaning and analysis calls are currently commented out. The newer risk-specific scripts in `replication/` are not yet connected to a verified end-to-end workflow, and some legacy paths differ from the present directory layout. The command above is the intended entry point, not a claim that the current version regenerates every manuscript result. Establishing and validating the canonical pipeline is part of the ongoing research work.
+The default `all` stage assembles country panels from preserved wave inputs, runs the three country estimation/visualization files and validates the resulting specification grids. Ethiopia uses nitrogen, while Malawi and Nigeria use total fertilizer. Regenerated result datasets and PNG/EPS figures use the `_replication` suffix, preserving the original thesis artifacts. All production bootstraps request 1,000 replications with seed 2045 and record successful and failed draws. The historical NGA run contains failed draws in six specifications, with as few as 212 successful draws; reproducing its figures preserves that inference and checks the counts against the April log. This is historical replication, not a correction of those numerical failures. Logs remain in the existing external data tree.
+
+Country stages are `mwi`, `eth` and `nga`; `validate` checks completed outputs. For example, `do projectdo.do mwi 1000` runs Malawi through the master. A repetition count of 0 selects a point-estimate diagnostic; smaller diagnostic bootstrap counts write `_diagnostic` outputs and are not final inference. The explicit `prepare` stage rebuilds wave data from the later harmonized base and raw survey inputs; those data need not reproduce the historical thesis panel. Confidential weather cleaning remains disabled. The historical Ethiopia debug input is an authorized prerequisite; its missing original construction is not claimed to have been recovered.
+
+**Current validation status:** Verified locally on 2 December 2026 through the master preparation stage, full country runs requesting 1,000 draws per specification, and aggregate validation. All 54 ETH, 84 MWI and 84 NGA specifications and six PNG/EPS figure pairs were regenerated. ETH/NGA coefficients and bootstrap SEs match the preserved results exactly at stored precision; MWI matches the published Table 4.2 ranges and Figure 4.2. All six figures visually match the thesis references, with higher-resolution PNG exports. Historical NGA failed draws are recorded as described above. Research-team acceptance and remote synchronization remain separate steps.
 
 ## Repository structure
 
@@ -33,7 +37,7 @@ lsms_risk_ag/
     projectdo.do                   master setup and replication entry point
     compile-clean_rb.do            legacy compilation code
     ethiopia/                      country and wave-specific cleaning code
-    malawi/                        household, weather and wave-specific code
+    malawi/                        country and wave-specific cleaning code
     niger/
     nigeria/
     tanzania/

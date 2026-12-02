@@ -1,8 +1,8 @@
 * Project: lsms risk ag
 * Created on: 1 Apr 2025
 * Created by: reece
-* Edited on: 21 Apr 2025
-* Edited by: reece
+* Edited on: 2 dec 2026
+* Edited by: codex
 * Stata v.18
 
 * does
@@ -27,7 +27,7 @@
 	global logout 	"$data/lsms_risk_ag_data/regression_data/logs"
 
 	cap 	log 	close
-	log 	using 	"$logout/model_comparisons_nga", replace
+	log 	using 	"$logout/model_comparisons_nga${result_suffix}", append
 
 
 ********************************************************************************
@@ -73,14 +73,22 @@
 	}					
 					
 ********************************************************************************
-**# 2 - regressions using v09 only across rainfall metrics and weather sources
+**# 2 - regressions across rainfall metrics and weather sources
 ********************************************************************************
 
-* save results in temp file
+* allow a point-estimate diagnostic without changing the production bootstrap
+	local			resample
+	if $bootstrap_reps > 0 {
+		local		resample "bootstrap, reps($bootstrap_reps) seed(2045):"
+	}
+* retain results in temporary storage until all specifications finish
+	tempfile		completed_results
+
 	tempname 	nga_results
 	postfile 	`nga_results' str3 country str3 sat str3 rain str3 shock str4 model ///
 					beta_ap se_ap beta_ds se_ds adjustedr loglike dfr ///
-					using "$export/nga_results.dta", replace
+					requested_reps successful_reps ///
+					using `completed_results', replace
 
 	
 
@@ -160,13 +168,14 @@
 
          * Model 1
             eststo clear
-            bootstrap, reps(1000) seed(2045): ///
-            reg3 (mu1_s mu2_s mu3_s) (mu1_f mu2_f mu3_f), ///
-            constraint(1 2) nolog
+				`resample' ///
+						reg3 (mu1_s mu2_s mu3_s) (mu1_f mu2_f mu3_f), ///
+						constraint(1 2) nolog
 				post		`nga_results' ("nga") ("`sat'") ("`varn'") ("") ///
-								("mod1") (`=[mu1_s]_b[mu2_s]') (`=[mu1_s]_se[mu2_s]') ///
-								(`=[mu1_s]_b[mu3_s]') (`=[mu1_s]_se[mu3_s]') ///
-								(`=e(r2_1)') (`=e(ll)') (`=e(dfk2_adj)')
+						("mod1") (`=[mu1_s]_b[mu2_s]') (`=[mu1_s]_se[mu2_s]') ///
+						(`=[mu1_s]_b[mu3_s]') (`=[mu1_s]_se[mu3_s]') ///
+						(`=e(r2_1)') (`=e(ll)') (`=e(dfk2_adj)') ///
+						($bootstrap_reps) (e(N_reps))
 
 		* start loop for t1 shock variables
 			foreach s1 in `shck1' {
@@ -188,14 +197,15 @@
 				constraint 4 		[mu1_s]mod_mu3_s = [mu1_f]mod_mu3_f
 				constraint 5 		[mu1_s]`s1' = [mu1_f]`s1'
 
-				bootstrap, reps(1000) seed(2045): ///
-				reg3 (mu1_s mu2_s mu3_s `s1' mod_mu2_s mod_mu3_s) ///
-					(mu1_f mu2_f mu3_f `s1' mod_mu2_f mod_mu3_f), ///
-				constraint(1 2 3 4 5) nolog
+					`resample' ///
+							reg3 (mu1_s mu2_s mu3_s `s1' mod_mu2_s mod_mu3_s) ///
+							(mu1_f mu2_f mu3_f `s1' mod_mu2_f mod_mu3_f), ///
+							constraint(1 2 3 4 5) nolog
 					post		`nga_results' ("nga") ("`sat'") ("`varn'") ("`shck'") ///
-									("mod2") (`=[mu1_s]_b[mu2_s]') (`=[mu1_s]_se[mu2_s]') ///
-									(`=[mu1_s]_b[mu3_s]') (`=[mu1_s]_se[mu3_s]') ///
-									(`=e(r2_1)') (`=e(ll)') (`=e(dfk2_adj)')
+							("mod2") (`=[mu1_s]_b[mu2_s]') (`=[mu1_s]_se[mu2_s]') ///
+							(`=[mu1_s]_b[mu3_s]') (`=[mu1_s]_se[mu3_s]') ///
+							(`=e(r2_1)') (`=e(ll)') (`=e(dfk2_adj)') ///
+							($bootstrap_reps) (e(N_reps))
 			
 			*start loop for t2 shock variable
 				foreach s2 in `shck2' {
@@ -224,16 +234,17 @@
 					constraint 10 		[mu1_s]`s2' = [mu1_f]`s2'
 					constraint 11 		[mu1_s]`s3' = [mu1_f]`s3'
 			
-					bootstrap, reps(1000) seed(2045): ///
-					reg3 (mu1_s mu2_s mu3_s `s1' mod_mu2_s mod_mu3_s ///
-							`s2' mod_mu2_s2 mod_mu3_s2 `s3' mod_mu2_s3 mod_mu3_s3) ///
-						(mu1_f mu2_f mu3_f `s1' mod_mu2_f mod_mu3_f ///
-							`s2' mod_mu2_f2 mod_mu3_f2 `s3' mod_mu2_f3 mod_mu3_f3), ///
-						constraint(1 2 3 4 5 6 7 8 9 10 11) nolog
+						`resample' ///
+								reg3 (mu1_s mu2_s mu3_s `s1' mod_mu2_s mod_mu3_s ///
+								`s2' mod_mu2_s2 mod_mu3_s2 `s3' mod_mu2_s3 mod_mu3_s3) ///
+								(mu1_f mu2_f mu3_f `s1' mod_mu2_f mod_mu3_f ///
+								`s2' mod_mu2_f2 mod_mu3_f2 `s3' mod_mu2_f3 mod_mu3_f3), ///
+								constraint(1 2 3 4 5 6 7 8 9 10 11) nolog
 						post		`nga_results' ("nga") ("`sat'") ("`varn'") ("`shck'") ///
-										("mod3") (`=[mu1_s]_b[mu2_s]') (`=[mu1_s]_se[mu2_s]') ///
-										(`=[mu1_s]_b[mu3_s]') (`=[mu1_s]_se[mu3_s]') ///
-										(`=e(r2_1)') (`=e(ll)') (`=e(dfk2_adj)')
+								("mod3") (`=[mu1_s]_b[mu2_s]') (`=[mu1_s]_se[mu2_s]') ///
+								(`=[mu1_s]_b[mu3_s]') (`=[mu1_s]_se[mu3_s]') ///
+								(`=e(r2_1)') (`=e(ll)') (`=e(dfk2_adj)') ///
+								($bootstrap_reps) (e(N_reps))
 			
 					drop mod_mu*
 						}
@@ -255,8 +266,18 @@
 
 * close the post file and open the data file
 	postclose	`nga_results' 
-	use 		 "$export/nga_results.dta", clear
-	
+	use 		 `completed_results', clear
+
+* validate the full specification grid before replacing regenerated results
+	isid			country sat rain shock model, missok
+	assert			_N == 84
+	assert			inrange(successful_reps, 2, requested_reps) if requested_reps > 0
+	generate		failed_reps = requested_reps - successful_reps if requested_reps > 0
+	list			sat rain shock model requested_reps successful_reps failed_reps ///
+			if failed_reps > 0 & !missing(failed_reps), noobs
+	compress
+	save			"$export/nga_results${result_suffix}.dta", replace
+
 * create country type variable
 	drop		country
 	gen			country = 5
@@ -461,9 +482,8 @@ preserve
 						legend(order(7 5 6) cols(3) size(small) rowgap(.5) pos(12) ring(1))
 	
 * graph save
-	graph export 	"$figures/nga_ap_coef.png", replace as(png)	
-	graph export 	"$figures/nga_ap_coef.eps", replace as(eps)		
-	
+	graph export 	"$figures/nga_ap_coef${result_suffix}.png", replace as(png)
+	graph export 	"$figures/nga_ap_coef${result_suffix}.eps", replace as(eps)
 restore	
 
 ********************************************************************************
@@ -530,9 +550,8 @@ preserve
 						legend(order(7 5 6) cols(3) size(small) rowgap(.5) pos(12) ring(1))
 	
 * grdsh save
-	graph export 	"$figures/nga_ds_coef.png", replace as(png)	
-	graph export 	"$figures/nga_ds_coef.eps", replace as(eps)		
-	
+	graph export 	"$figures/nga_ds_coef${result_suffix}.png", replace as(png)
+	graph export 	"$figures/nga_ds_coef${result_suffix}.eps", replace as(eps)
 restore		
 	
 	
@@ -550,3 +569,5 @@ restore
 	
 	
 log close
+
+/* END */

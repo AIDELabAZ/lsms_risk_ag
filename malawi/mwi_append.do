@@ -1,8 +1,8 @@
 * Project: lsms risk
 * Created on: Aug 2020
 * Created by: mcg
-* Edited on: 3 Apr 2025
-* Edited by: jdm
+* Edited on: 1 dec 2026
+* Edited by: codex
 * Stata v.18
 
 * does
@@ -23,8 +23,8 @@
 * **********************************************************************
 	
 * define paths
-	global root 	"$data/lsms_risk_ag_data/merged_data/malawi"
-	global wth		"$data/lsms_base/weather"
+	global root 	"$panel_inputs/malawi"
+	global wth		"$thesis_source/lsms_base/weather"
 	global export 	"$data/lsms_risk_ag_data/regression_data/malawi"
 	global logout 	"$data/lsms_risk_ag_data/merged_data/malawi/logs"
 

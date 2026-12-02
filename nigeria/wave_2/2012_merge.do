@@ -1,8 +1,8 @@
 * Project: lsms risk ag
 * Created on: January 2025
 * Created by: reece
-* Edited on: 26 Mar 2025
-* Edited by: reece
+* Edited on: 1 dec 2026
+* Edited by: codex
 * Stata v.18
 
 * does
@@ -113,7 +113,8 @@
 **# 3 - end matter
 ***********************************************************************
 	
-	isid		wave hh_id_obs ea_id_merge plot_id_merge crop_name
+* distinguish crop codes that share a stored crop name
+	isid		wave hh_id_obs ea_id_merge plot_id_merge crop_name cropid
 	
 	save 		"$export/wave2_cleanrb", replace
 	

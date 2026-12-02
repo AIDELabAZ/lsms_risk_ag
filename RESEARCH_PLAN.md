@@ -10,7 +10,7 @@ The research team's revised instructions on 1 December 2026 supersede the previo
 
 | Task | Codex conversation | Branch | Status and dependency |
 |---|---|---|---|
-| 1 | Restore baseline replication | main | Authorized first; no other implementation until accepted |
+| 1 | Restore baseline replication | main | Replication verified locally; team acceptance and remote synchronization pending |
 | 2 | Monte Carlo simulations | mc_sim | After Task 1 is accepted; initial simulation design approved |
 | 3 | Daily rainfall disagreement | sum_diff | After Task 1 is accepted; rainfall implementation plan approved |
 | 4 | Correct estimation methodology | analysis | After Task 1 is accepted; implementation specification below |
@@ -22,6 +22,8 @@ All tasks must comply with AGENTS.md: Stata first, exact house style, minimal fi
 ## Task 1. Restore baseline replication (main)
 
 **Objective:** Restore the existing workflow so a single run of projectdo.do produces the results in the current draft, before making any substantive change to estimation.
+
+**Comparison target, updated 1 December 2026:** The research team identified the student's thesis (`reeces_thesis.pdf`, source last edited 28 April 2025) as the authoritative historical target, superseding the November 2026 journal draft for replication comparisons. Use its Figures 4.1-4.3 and the preserved April 2025 outputs/logs to reconstruct the generating code. The team's latest instruction restores nitrogen for Ethiopia and retains total fertilizer for Malawi and Nigeria, superseding the earlier Ethiopia fertilizer change. Fix the remaining replication bugs in existing do-files, run the full workflow and commit to local main only after the thesis figures are reproduced. No new code files. See DECISIONS.md for provenance and validation limits.
 
 **Implementation.** Work directly on the local main branch. This is an explicit exception to the ordinary task-branch rule, not permission to disable protections or bypass the remote ruleset. The research team will authorize publication of the verified main commit under the existing protection settings. No other task starts until the accepted baseline is committed and synchronized to remote main.
 

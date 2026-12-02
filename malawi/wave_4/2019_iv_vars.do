@@ -1,8 +1,8 @@
 * Project: WB Weather
 * Created on: nov 8
 * Created by: reece
-* Edited on: nov 8 2024
-* Edited by: reece
+* Edited on: 1 dec 2026
+* Edited by: codex
 * Stata v.18
 
 * does
@@ -19,14 +19,14 @@
 **#0 - setup
 * **********************************************************************
 
-* define paths
+* map the 2019 survey source to panel wave 4, matching its consumer
 	global root 	"$data/raw_lsms_data/malawi/wave_6/raw"
-	global export 	"$data/lsms_risk_ag_data/refined_data/malawi/wave_6"
+	global export 	"$data/lsms_risk_ag_data/refined_data/malawi/wave_4"
 	global logout 	"$data/lsms_risk_ag_data/refined_data/malawi/logs"
 
 * open log 
 	cap log close 
-	log using "$logout/wv6_com_cd", append
+	log using "$logout/wv4_com_cd", append
 
 	
 * ***********************************************************************
